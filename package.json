@@ -1,6 +1,7 @@
 {
   "name": "pawjects",
   "version": "1.0.0",
+  "homepage": "https://pawjects.github.io",
   "description": "Pawjects builds modern utilities, open-source tools and minimalist software experiences.",
   "type": "module",
   "main": "server.js",

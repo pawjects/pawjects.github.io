@@ -1,95 +1,140 @@
-import { ProjectItem, ValuePrinciple } from './types';
+import { ProjectEntry } from './types';
 
-export const PROJECTS: ProjectItem[] = [
+export const PROJECTS: ProjectEntry[] = [
   {
     id: 'pawgram',
     name: 'PawGram',
-    category: 'Android',
-    description: 'Ad-free Instagram client experience with built-in iOS emoji rendering, AMOLED dark theme, and zero sponsored feed injections.',
-    icon: 'fa-brands fa-instagram',
-    isBrandIcon: true,
-    link: 'https://github.com/pawjects/PawGram',
-    linkText: 'View Source',
-    tags: ['Android', 'Kotlin', 'Privacy', 'Ad-free'],
-    features: [
-      'Zero feed, reels, and stories advertisements or sponsored posts',
-      'Native iOS emoji rendering across all captions and comments',
-      'True AMOLED deep pitch-black dark theme for battery savings',
-      'Media download utilities directly built into the action bar',
-      'Ghost mode: view stories and direct messages without seen receipts'
+    platforms: ['Android', 'IG Client Mod'],
+    categories: ['Android'],
+    featured: true,
+    releaseStatus: 'Active Release',
+    versionTag: 'v411+ Base',
+    summary:
+      'Modified Instagram client with true AMOLED dark mode, iOS emoji rendering, built-in PawDownloader media extraction, and no sponsored feed injections.',
+    highlights: ['True #000 AMOLED Surfaces', 'Built-in PawDownloader'],
+    appUrl: 'https://pawgram-meow.vercel.app',
+    appHost: 'pawgram-meow.vercel.app',
+    sourceUrl: 'https://github.com/pawjects/PawGram',
+    repoSlug: 'pawjects/PawGram',
+    stack: ['Kotlin / Smali', 'Material You', 'Android APK', 'PawDownloader'],
+    architecture: [
+      {
+        label: 'AMOLED & Emoji Layer',
+        value:
+          'Patches Instagram v411+ surfaces to true #000000 AMOLED black with Material You accent hooks and bundled iOS emoji font rendering.',
+      },
+      {
+        label: 'Built-in PawDownloader',
+        value:
+          'Integrates PawDownloader media extraction directly inside post, story, and reel menus so photos and reels save cleanly without external downloaders.',
+      },
+      {
+        label: 'Clean Feed Injection Filter',
+        value:
+          'Removes sponsored feed cards, reels ads, and suggested-account blocks before layout binding while keeping everyday scrolling responsive.',
+      },
     ],
-    details: 'PawGram is a tailored Android client build addressing intrusive feed algorithms and bloated ad injection, prioritizing pure photography, connection, and lightweight resource usage.'
-  },
-  {
-    id: 'pawdownloader',
-    name: 'PawDownloader',
-    category: 'Telegram Bot',
-    description: 'Fast, queue-free media downloader robot for Telegram supporting multi-platform links with lossless quality extraction.',
-    icon: 'fa-solid fa-download',
-    link: 'https://t.me/PawDownloaderRobot',
-    linkText: 'Open in Telegram',
-    tags: ['Telegram Bot', 'Python', 'FFmpeg', 'Media'],
-    features: [
-      'Multi-platform URL parsing (Instagram, TikTok, Twitter/X, Pinterest, Reddit)',
-      'Direct Telegram CDN caching for instant video and audio streaming',
-      'Zero rate-limiting or paywall queues',
-      'Lossless audio extraction with metadata preservation',
-      'Automated thumbnail and caption generation'
-    ],
-    details: 'Engineered as an ultra-responsive Telegram bot utility that strips away link shorteners, redirect trackers, and popups to deliver direct high-bitrate media files in seconds.'
   },
   {
     id: 'pawtify',
     name: 'Pawtify',
-    category: 'Web Concept',
-    description: 'Music streaming player concept focused on smooth waveform playback scrubbing, clean queue management, and lightweight DOM.',
-    icon: 'fa-solid fa-music',
-    link: 'https://github.com/pawjects/Pawtify',
-    linkText: 'View Source',
-    tags: ['Web Player', 'TypeScript', 'Web Audio API', 'Canvas'],
-    features: [
-      'Interactive canvas audio frequency and waveform visualizer',
-      'Drag-and-drop local audio file playback and tagging',
-      'Lightweight memory footprint without background analytics',
-      'Gapless playback buffer with customizable crossfade',
-      'Keyboard media shortcuts and mediaSession API integration'
+    platforms: ['Web', 'Android', 'CLI'],
+    categories: ['Web', 'Android'],
+    featured: true,
+    releaseStatus: 'Active Release',
+    versionTag: 'Web + Android + CLI',
+    summary:
+      'Fast, distraction-free music player with synced LRCLIB lyrics, waveform scrubbing, and a matching terminal player.',
+    highlights: ['Synced LRCLIB Lyrics', 'Termux / Linux CLI'],
+    appUrl: 'https://pawtify-meow.vercel.app',
+    appHost: 'pawtify-meow.vercel.app',
+    sourceUrl: 'https://github.com/pawjects/Pawtify',
+    repoSlug: 'pawjects/Pawtify',
+    stack: ['PWA / JS', 'Kotlin WebView', 'Python CLI', 'LRCLIB'],
+    architecture: [
+      {
+        label: 'Audio & Synced Lyrics',
+        value:
+          'Pairs fast stream playback with live waveform scrubbing and time-synced line-by-line lyrics pulled on demand from LRCLIB.',
+      },
+      {
+        label: 'Web & Android Shell',
+        value:
+          'Ships as an installable PWA for desktop and mobile browsers alongside a lightweight Kotlin Android wrapper with MediaSession controls.',
+      },
+      {
+        label: 'Matching Terminal Player',
+        value:
+          'Includes a companion Python CLI built for Termux and Linux terminals with keyboard-driven queue, search, and synced lyric views.',
+      },
     ],
-    details: 'A clean room audio interface design proving that modern streaming interfaces do not need bloated DOM trees or invasive tracking telemetry to deliver an expressive listening experience.'
   },
   {
     id: 'pawtube',
     name: 'PawTube',
-    category: 'Web Player',
-    description: 'Minimalist video playback portal designed for lightweight, distraction-free viewing without recommendation traps.',
-    icon: 'fa-solid fa-play',
-    link: 'https://github.com/pawjects/PawTube/',
-    linkText: 'View Source',
-    tags: ['Frontend', 'React', 'Video', 'Minimalist'],
-    features: [
-      'Distraction-free theater mode without algorithmically generated recommendations',
-      'Customizable playback speed increments and frame-by-frame stepping',
-      'Picture-in-picture with keyboard navigation',
-      'Zero telemetry and zero cookie footprint',
-      'Dark ambient glow background matched to video frames'
+    platforms: ['Web', 'Video Client'],
+    categories: ['Web'],
+    featured: false,
+    releaseStatus: 'Stable Web App',
+    versionTag: 'Clean Player',
+    summary:
+      'Minimalist YouTube client designed for clean playback without clutter or endless recommendation traps.',
+    highlights: ['Clean Watch Frame', 'Picture-in-Picture'],
+    appUrl: 'https://pawtube-meow.vercel.app',
+    appHost: 'pawtube-meow.vercel.app',
+    sourceUrl: 'https://github.com/pawjects/PawTube',
+    repoSlug: 'pawjects/PawTube',
+    stack: ['PWA / JS', 'HTML5 Video', 'Picture-in-Picture'],
+    architecture: [
+      {
+        label: 'Focused Watch Surface',
+        value:
+          'Removes recommendation sidebars, shorts shelves, and autoplay rabbit holes so playback stops cleanly when your video finishes.',
+      },
+      {
+        label: 'Playback Controls',
+        value:
+          'Supports quick playback speed steps, keyboard scrubbing, and native Picture-in-Picture inside a fast browser player.',
+      },
+      {
+        label: 'Direct Browser Runtime',
+        value:
+          'Opens immediately on desktop and mobile browsers with zero login prompts or heavy page scripts.',
+      },
     ],
-    details: 'PawTube strips down the modern video player experience to what matters most: crisp playback, intuitive hotkeys, and respectful attention design.'
-  }
-];
-
-export const VALUES: ValuePrinciple[] = [
-  {
-    title: 'Lightweight',
-    icon: 'fa-solid fa-bolt',
-    description: 'Fast, efficient software that runs smoothly without unneeded background scripts or tracking bloat.'
   },
   {
-    title: 'Open Source',
-    icon: 'fa-solid fa-code-branch',
-    description: 'Transparent code openly published on GitHub for community audit, customization, and PR contributions.'
+    id: 'pawide',
+    name: 'PawIDE',
+    platforms: ['Web', 'Dev Tool'],
+    categories: ['Web'],
+    featured: false,
+    releaseStatus: 'Active Release',
+    versionTag: 'Mobile + Desktop',
+    summary:
+      'Lightweight browser-based code editor and workspace built for fast mobile and desktop editing.',
+    highlights: ['Local File Workspace', 'Mobile Touch Controls'],
+    appUrl: 'https://pawide-meow.vercel.app',
+    appHost: 'pawide-meow.vercel.app',
+    sourceUrl: 'https://github.com/pawjects/PawIDE',
+    repoSlug: 'pawjects/PawIDE',
+    stack: ['PWA / JS', 'Local Workspace', 'Touch Symbol Bar'],
+    architecture: [
+      {
+        label: 'Instant Local Workspace',
+        value:
+          'Persists file trees, folders, and open editor buffers locally in the browser for zero-wait startup without remote container spin-up.',
+      },
+      {
+        label: 'Mobile-Friendly Editing',
+        value:
+          'Adapts cleanly to phone screens with a collapsible file drawer and a quick-access symbol bar for brackets, arrows, and indentation.',
+      },
+      {
+        label: 'Desktop Productivity',
+        value:
+          'Expands into a crisp multi-tab workspace on larger displays with familiar keyboard shortcuts for fast editing.',
+      },
+    ],
   },
-  {
-    title: 'Practical',
-    icon: 'fa-solid fa-compass',
-    description: 'Focused software built to solve specific everyday needs without unnecessary complications.'
-  }
 ];

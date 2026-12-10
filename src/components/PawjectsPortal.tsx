@@ -1,300 +1,330 @@
-import React, { useState, useEffect } from 'react';
-import { PROJECTS, VALUES } from '../data';
-import { ProjectItem } from '../types';
+import React, { useState, useMemo } from 'react';
+import { PROJECTS } from '../data';
+import { FilterCategory, ProjectEntry } from '../types';
+import { QuickLaunchWidget } from './QuickLaunchWidget';
+import { SpecDrawer } from './SpecDrawer';
 
 interface PawjectsPortalProps {
-  onSelectProject: (proj: ProjectItem) => void;
   triggerHaptic: (intensity?: 'light' | 'medium') => void;
 }
 
+const FILTER_OPTIONS: FilterCategory[] = ['All', 'Android', 'Web'];
+
 export const PawjectsPortal: React.FC<PawjectsPortalProps> = ({
-  onSelectProject,
   triggerHaptic,
 }) => {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('home');
+  const [activeFilter, setActiveFilter] = useState<FilterCategory>('All');
+  const [inspectedProject, setInspectedProject] = useState<ProjectEntry | null>(
+    null
+  );
 
-  useEffect(() => {
-    // Scroll reveal observer
-    const blocks = document.querySelectorAll('.reveal-block');
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('revealed');
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.12 }
-      );
-      blocks.forEach((b) => observer.observe(b));
-      return () => observer.disconnect();
-    } else {
-      blocks.forEach((b) => b.classList.add('revealed'));
+  const filteredProjects = useMemo(() => {
+    if (activeFilter === 'All') return PROJECTS;
+    return PROJECTS.filter((project) =>
+      project.categories.includes(activeFilter)
+    );
+  }, [activeFilter]);
+
+  const getCardLayoutClass = (project: ProjectEntry): string => {
+    if (activeFilter === 'Android') {
+      return 'bento-card bento-featured bento-android-half';
     }
-  }, []);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const scrollPos = window.scrollY + 120;
-      const sections = ['home', 'projects', 'about'];
-      for (const id of sections) {
-        const el = document.getElementById(id);
-        if (el) {
-          const top = el.offsetTop;
-          const height = el.offsetHeight;
-          if (scrollPos >= top && scrollPos < top + height) {
-            setActiveSection(id);
-            break;
-          }
-        }
+    if (activeFilter === 'Web') {
+      if (project.id === 'pawtify') {
+        return 'bento-card bento-featured bento-web-full';
       }
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const handleNavClick = (id: string) => {
-    triggerHaptic('light');
-    setMobileMenuOpen(false);
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
+      return 'bento-card bento-web-half';
+    }
+    // Asymmetric 2-column Bento layout for All:
+    // PawGram & Pawtify span wider/featured proportions with PawTube & PawIDE alongside them
+    switch (project.id) {
+      case 'pawgram':
+        return 'bento-card bento-featured bento-slot-pawgram';
+      case 'pawtify':
+        return 'bento-card bento-featured bento-slot-pawtify';
+      case 'pawtube':
+        return 'bento-card bento-slot-pawtube';
+      case 'pawide':
+        return 'bento-card bento-slot-pawide';
     }
   };
 
   return (
-    <div className="pawjects-portal">
-      {/* Navigation */}
-      <nav id="siteNav">
-        <div className="container nav-inner">
-          <a
-            href="#home"
-            className="brand"
-            onClick={(e) => {
-              e.preventDefault();
-              handleNavClick('home');
-            }}
-            aria-label="Pawjects home"
-          >
-            <img src="/paw.png" alt="Pawjects Logo" />
-            <span>pawjects.meow</span>
-          </a>
+    <div className="studio-shell">
+      <div className="studio-container">
+        {/* Compact Top Bar */}
+        <header className="top-nav-bar">
+          <div className="brand-cluster">
+            <a
+              href="#top"
+              className="brand-home"
+              onClick={(e) => {
+                e.preventDefault();
+                triggerHaptic('light');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+            >
+              <img
+                src="/paw.png"
+                alt="pawjects logo"
+                width={28}
+                height={28}
+                className="brand-logo-img"
+              />
+              <span className="brand-wordmark">pawjects</span>
+            </a>
+            <span className="brand-sub-badge">sky&apos;s pawjects</span>
+          </div>
 
-          <div className="nav-links">
-            <button
-              type="button"
-              onClick={() => handleNavClick('projects')}
-              className={`nav-item ${activeSection === 'projects' ? 'active' : ''}`}
-            >
-              Projects
-            </button>
-            <button
-              type="button"
-              onClick={() => handleNavClick('about')}
-              className={`nav-item ${activeSection === 'about' ? 'active' : ''}`}
-            >
-              About
-            </button>
+          <nav className="nav-links" aria-label="Workspace links">
             <a
               href="https://github.com/pawjects"
               target="_blank"
               rel="noopener noreferrer"
-              className="nav-btn"
+              className="nav-text-link"
               onClick={() => triggerHaptic('light')}
             >
-              <i className="fa-brands fa-github"></i>
-              <span>GitHub</span>
+              GitHub <span className="nav-handle">(@pawjects)</span>
             </a>
-          </div>
-
-          <button
-            className="mobile-toggle"
-            onClick={() => {
-              triggerHaptic('medium');
-              setMobileMenuOpen(!mobileMenuOpen);
-            }}
-            aria-label="Toggle menu"
-            aria-expanded={mobileMenuOpen}
-          >
-            <i className={`fa-solid ${mobileMenuOpen ? 'fa-xmark' : 'fa-bars'}`}></i>
-          </button>
-        </div>
-
-        {/* Mobile menu dropdown */}
-        <div className={`mobile-menu ${mobileMenuOpen ? 'open' : ''}`} id="mobileMenu">
-          <button
-            type="button"
-            className="mobile-link"
-            onClick={() => handleNavClick('projects')}
-          >
-            <span>Projects</span>
-            <i className="fa-solid fa-chevron-right" style={{ fontSize: '0.72rem' }}></i>
-          </button>
-          <button
-            type="button"
-            className="mobile-link"
-            onClick={() => handleNavClick('about')}
-          >
-            <span>About</span>
-            <i className="fa-solid fa-chevron-right" style={{ fontSize: '0.72rem' }}></i>
-          </button>
-          <a
-            href="https://github.com/pawjects"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mobile-link"
-            onClick={() => triggerHaptic('light')}
-          >
-            <span>GitHub Organization</span>
-            <i className="fa-brands fa-github"></i>
-          </a>
-          <a
-            href="https://t.me/pawjects/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mobile-link"
-            onClick={() => triggerHaptic('light')}
-          >
-            <span>Telegram Channel</span>
-            <i className="fa-brands fa-telegram"></i>
-          </a>
-        </div>
-      </nav>
-
-      <main>
-        {/* Hero Section */}
-        <section className="hero" id="home">
-          <div className="container">
-            <div className="hero-badge">
-              <span className="dot"></span>
-              <span>Open-Source Software Collective</span>
-            </div>
-
-            <h1>
-              Software built with <span className="accent">curiosity</span> and simplicity.
-            </h1>
-
-            <p>
-              Pawjects creates lightweight utilities across Android, Web and Telegram with clean design, open-source integrity, and zero telemetry bloat.
-            </p>
-
-            <div className="hero-buttons">
-              <button
-                type="button"
-                className="btn btn-primary"
-                onClick={() => handleNavClick('projects')}
-              >
-                <span>Explore Projects</span>
-                <i className="fa-solid fa-arrow-down" style={{ fontSize: '0.78rem' }}></i>
-              </button>
-              <a
-                href="https://t.me/pawjects/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-secondary"
-                onClick={() => triggerHaptic('light')}
-              >
-                <i className="fa-brands fa-telegram"></i>
-                <span>Telegram Community</span>
-              </a>
-            </div>
-
-            <div className="scroll-cue">
-              <button
-                type="button"
-                onClick={() => handleNavClick('projects')}
-                className="scroll-cue-btn"
-              >
-                <span>Scroll to explore</span>
-                <i className="fa-solid fa-chevron-down"></i>
-              </button>
-            </div>
-          </div>
-        </section>
-
-        {/* Featured Projects Section */}
-        <section id="projects" className="content-section reveal-block">
-          <div className="container">
-            <div className="section-header">
-              <h2>Featured Projects</h2>
-              <p>Focused software and utilities designed for everyday use.</p>
-            </div>
-
-            <div className="projects-grid">
-              {PROJECTS.map((project) => (
-                <div
-                  key={project.id}
-                  className="project-card"
-                  onClick={() => {
-                    triggerHaptic('light');
-                    onSelectProject(project);
-                  }}
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      onSelectProject(project);
-                    }
-                  }}
-                >
-                  <div className="card-top">
-                    <div className="card-icon">
-                      <i className={project.icon}></i>
-                    </div>
-                    <span className="card-tag">{project.category}</span>
-                  </div>
-                  <h3>{project.name}</h3>
-                  <p>{project.description}</p>
-                  <div className="card-action">
-                    <span>Explore details & source</span>
-                    <i className="fa-solid fa-arrow-up-right-from-square"></i>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* About Section */}
-        <section id="about" className="content-section reveal-block" style={{ borderTop: '1px solid var(--border)' }}>
-          <div className="container">
-            <div className="section-header">
-              <h2>What We Value</h2>
-              <p>Three straightforward principles behind everything we release.</p>
-            </div>
-
-            <div className="values-grid">
-              {VALUES.map((val, idx) => (
-                <div key={idx} className="value-card">
-                  <h3>
-                    <i className={val.icon}></i> {val.title}
-                  </h3>
-                  <p>{val.description}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      </main>
-
-      {/* Footer */}
-      <footer>
-        <div className="container footer-inner">
-          <span>&copy; {new Date().getFullYear()} Pawjects. Built with simplicity and curiosity.</span>
-          <div className="footer-links">
-            <a href="https://github.com/pawjects" target="_blank" rel="noopener noreferrer">
-              GitHub
-            </a>
-            <a href="https://t.me/pawjects/" target="_blank" rel="noopener noreferrer">
+            <a
+              href="https://t.me/pawjects/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="nav-text-link"
+              onClick={() => triggerHaptic('light')}
+            >
               Telegram
             </a>
+          </nav>
+        </header>
+
+        <main id="top">
+          {/* Asymmetric Split Hero */}
+          <section className="hero-split" aria-labelledby="studio-headline">
+            <div className="hero-copy-col">
+              <h1 id="studio-headline" className="hero-headline">
+                Apps &amp; tools built for everyday speed.
+              </h1>
+              <p className="hero-lead">
+                Open-source Android clients, media players, and web utilities built
+                under sky&apos;s pawjects.
+              </p>
+
+              <div className="hero-org-row">
+                <a
+                  href="https://github.com/pawjects"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hero-org-link"
+                  onClick={() => triggerHaptic('light')}
+                >
+                  <span>github.com/pawjects</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+                <span className="hero-org-sep" aria-hidden="true">
+                  ·
+                </span>
+                <a
+                  href="https://t.me/pawjects/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hero-org-link"
+                  onClick={() => triggerHaptic('light')}
+                >
+                  <span>t.me/pawjects</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+
+            <div className="hero-widget-col">
+              <QuickLaunchWidget
+                projects={PROJECTS}
+                onInspect={(project) => setInspectedProject(project)}
+                triggerHaptic={triggerHaptic}
+              />
+            </div>
+          </section>
+
+          {/* Filterable Asymmetric Bento Grid (Clean Typographic Cards) */}
+          <section className="bento-section" aria-labelledby="projects-heading">
+            <div className="bento-toolbar">
+              <h2 id="projects-heading" className="bento-heading">
+                Projects
+              </h2>
+
+              <div
+                className="filter-tabs"
+                role="tablist"
+                aria-label="Filter projects by platform"
+              >
+                {FILTER_OPTIONS.map((category) => {
+                  const isActive = activeFilter === category;
+                  return (
+                    <button
+                      key={category}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      className={`filter-tab ${isActive ? 'is-active' : ''}`}
+                      onClick={() => {
+                        triggerHaptic('light');
+                        setActiveFilter(category);
+                      }}
+                    >
+                      {category}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div
+              className={`bento-grid filter-mode-${activeFilter.toLowerCase()}`}
+              key={activeFilter}
+            >
+              {filteredProjects.map((project) => (
+                <article
+                  key={project.id}
+                  className={getCardLayoutClass(project)}
+                >
+                  <div className="card-top">
+                    <div className="card-title-row">
+                      <h3 className="bento-card-title">{project.name}</h3>
+                      <span className="card-version-tag">{project.versionTag}</span>
+                    </div>
+
+                    <div className="card-platforms" aria-label="Platforms">
+                      {project.platforms.map((platform, idx) => (
+                        <React.Fragment key={platform}>
+                          {idx > 0 && (
+                            <span className="platform-sep" aria-hidden="true">
+                              ·
+                            </span>
+                          )}
+                          <span className="platform-badge">{platform}</span>
+                        </React.Fragment>
+                      ))}
+                    </div>
+                  </div>
+
+                  <p className="bento-card-summary">{project.summary}</p>
+
+                  <div className="card-spec-strip">
+                    <div className="card-highlights">
+                      {project.highlights.map((item, idx) => (
+                        <React.Fragment key={item}>
+                          {idx > 0 && (
+                            <span className="highlight-sep" aria-hidden="true">
+                              /
+                            </span>
+                          )}
+                          <span className="highlight-item">{item}</span>
+                        </React.Fragment>
+                      ))}
+                    </div>
+
+                    <div className="card-stack-preview">
+                      {project.stack.slice(0, project.featured ? 3 : 2).map((tech) => (
+                        <span key={tech} className="card-tech-tag">
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="bento-card-actions">
+                    <a
+                      href={project.appUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="card-btn-launch"
+                      onClick={() => triggerHaptic('light')}
+                    >
+                      <span>{project.appHost}</span>
+                      <span className="launch-arrow" aria-hidden="true">
+                        ↗
+                      </span>
+                    </a>
+
+                    <div className="card-secondary-actions">
+                      <a
+                        href={project.sourceUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="card-btn-ghost"
+                        onClick={() => triggerHaptic('light')}
+                      >
+                        Source
+                      </a>
+
+                      <button
+                        type="button"
+                        className="card-btn-ghost"
+                        onClick={() => {
+                          triggerHaptic('light');
+                          setInspectedProject(project);
+                        }}
+                      >
+                        Details
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+        </main>
+
+        {/* Minimal Studio Footer */}
+        <footer className="studio-footer">
+          <div className="footer-left">
+            <img
+              src="/paw.png"
+              alt="pawjects logo"
+              width={20}
+              height={20}
+              className="footer-logo-img"
+            />
+            <span className="footer-brand">sky&apos;s pawjects</span>
+            <span className="footer-sep" aria-hidden="true">
+              ·
+            </span>
+            <a
+              href="https://github.com/pawjects"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="footer-mono-link"
+              onClick={() => triggerHaptic('light')}
+            >
+              github.com/pawjects
+            </a>
           </div>
-        </div>
-      </footer>
+
+          <div className="footer-right">
+            <a
+              href="https://t.me/pawjects/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="footer-link"
+              onClick={() => triggerHaptic('light')}
+            >
+              Telegram
+            </a>
+            <span className="footer-sep" aria-hidden="true">
+              ·
+            </span>
+            <span className="footer-domain">pawjects.meow</span>
+          </div>
+        </footer>
+      </div>
+
+      {/* Interactive Details Slide-Over Drawer */}
+      <SpecDrawer
+        project={inspectedProject}
+        onClose={() => setInspectedProject(null)}
+        triggerHaptic={triggerHaptic}
+      />
     </div>
   );
 };

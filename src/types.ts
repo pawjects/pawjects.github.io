@@ -1,21 +1,26 @@
-export interface ProjectItem {
-  id: string;
-  name: string;
-  category: string;
-  description: string;
-  icon: string;
-  isBrandIcon?: boolean;
-  link: string;
-  linkText: string;
-  stars?: string;
-  tags: string[];
-  features?: string[];
-  screenshot?: string;
-  details?: string;
+export type FilterCategory = 'All' | 'Android' | 'Web';
+
+export type ProjectId = 'pawgram' | 'pawtify' | 'pawtube' | 'pawide';
+
+export interface ArchitectureDetail {
+  label: string;
+  value: string;
 }
 
-export interface ValuePrinciple {
-  title: string;
-  icon: string;
-  description: string;
+export interface ProjectEntry {
+  id: ProjectId;
+  name: string;
+  platforms: string[];
+  categories: Exclude<FilterCategory, 'All'>[];
+  featured: boolean;
+  releaseStatus: string;
+  versionTag: string;
+  summary: string;
+  highlights: string[];
+  appUrl: string;
+  appHost: string;
+  sourceUrl: string;
+  repoSlug: string;
+  stack: string[];
+  architecture: ArchitectureDetail[];
 }

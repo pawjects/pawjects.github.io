@@ -459,23 +459,14 @@ button {
 }
 
 /* --------------------------------------------------------------------------
-   Filterable Asymmetric Bento Grid (Clean Typographic Cards)
+   Asymmetric Bento Grid (Clean Typographic Cards)
    -------------------------------------------------------------------------- */
 .bento-section {
-  padding: 36px 0 48px;
-}
-
-.bento-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 16px;
-  margin-bottom: 20px;
+  padding: 28px 0 44px;
 }
 
 .bento-heading {
-  margin: 0;
+  margin: 0 0 16px;
   font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
   font-size: 1.25rem;
   font-weight: 700;
@@ -483,66 +474,11 @@ button {
   color: var(--text-primary);
 }
 
-.filter-tabs {
-  display: inline-flex;
-  align-items: center;
-  padding: 3px;
-  border-radius: 6px;
-  border: 1.5px solid var(--border);
-  background-color: var(--surface);
-  gap: 3px;
-}
-
-.filter-tab {
-  min-height: 34px;
-  padding: 0 14px;
-  border-radius: 4px;
-  border: 1.5px solid transparent;
-  background-color: transparent;
-  color: var(--text-secondary);
-  font-size: 0.84rem;
-  font-weight: 700;
-  white-space: nowrap;
-  transition:
-    background-color 120ms ease,
-    border-color 120ms ease,
-    color 120ms ease,
-    transform 100ms ease;
-}
-
-.filter-tab:hover,
-.filter-tab:focus-visible {
-  color: var(--text-primary);
-  border-color: var(--border);
-}
-
-.filter-tab.is-active {
-  background-color: #FFFFFF;
-  border-color: #FFFFFF;
-  color: #000000;
-}
-
-.filter-tab:active {
-  transform: translate(1px, 1px);
-}
-
 /* 12-Column Asymmetric 2-Column Bento Matrix */
 .bento-grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 18px;
-  animation: gridSettle 180ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-@keyframes gridSettle {
-  from {
-    opacity: 0.4;
-    transform: translateY(4px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
 
 .bento-slot-pawgram {
@@ -563,18 +499,6 @@ button {
 .bento-slot-pawtify {
   grid-column: 6 / span 7;
   grid-row: 2;
-}
-
-.bento-android-half {
-  grid-column: span 6;
-}
-
-.bento-web-full {
-  grid-column: span 12;
-}
-
-.bento-web-half {
-  grid-column: span 6;
 }
 
 .bento-card {
@@ -1183,10 +1107,7 @@ button {
   .bento-slot-pawgram,
   .bento-slot-pawtify,
   .bento-slot-pawtube,
-  .bento-slot-pawide,
-  .bento-android-half,
-  .bento-web-full,
-  .bento-web-half {
+  .bento-slot-pawide {
     grid-column: span 12;
     grid-row: auto;
   }

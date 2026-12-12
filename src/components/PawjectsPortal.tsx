@@ -1,6 +1,6 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState } from 'react';
 import { PROJECTS } from '../data';
-import { FilterCategory, ProjectEntry } from '../types';
+import { ProjectEntry } from '../types';
 import { QuickLaunchWidget } from './QuickLaunchWidget';
 import { SpecDrawer } from './SpecDrawer';
 
@@ -8,35 +8,14 @@ interface PawjectsPortalProps {
   triggerHaptic: (intensity?: 'light' | 'medium') => void;
 }
 
-const FILTER_OPTIONS: FilterCategory[] = ['All', 'Android', 'Web'];
-
 export const PawjectsPortal: React.FC<PawjectsPortalProps> = ({
   triggerHaptic,
 }) => {
-  const [activeFilter, setActiveFilter] = useState<FilterCategory>('All');
   const [inspectedProject, setInspectedProject] = useState<ProjectEntry | null>(
     null
   );
 
-  const filteredProjects = useMemo(() => {
-    if (activeFilter === 'All') return PROJECTS;
-    return PROJECTS.filter((project) =>
-      project.categories.includes(activeFilter)
-    );
-  }, [activeFilter]);
-
   const getCardLayoutClass = (project: ProjectEntry): string => {
-    if (activeFilter === 'Android') {
-      return 'bento-card bento-featured bento-android-half';
-    }
-    if (activeFilter === 'Web') {
-      if (project.id === 'pawtify') {
-        return 'bento-card bento-featured bento-web-full';
-      }
-      return 'bento-card bento-web-half';
-    }
-    // Asymmetric 2-column Bento layout for All:
-    // PawGram & Pawtify span wider/featured proportions with PawTube & PawIDE alongside them
     switch (project.id) {
       case 'pawgram':
         return 'bento-card bento-featured bento-slot-pawgram';
@@ -146,44 +125,14 @@ export const PawjectsPortal: React.FC<PawjectsPortalProps> = ({
             </div>
           </section>
 
-          {/* Filterable Asymmetric Bento Grid (Clean Typographic Cards) */}
+          {/* Asymmetric Bento Grid (Clean Typographic Cards) */}
           <section className="bento-section" aria-labelledby="projects-heading">
-            <div className="bento-toolbar">
-              <h2 id="projects-heading" className="bento-heading">
-                Projects
-              </h2>
+            <h2 id="projects-heading" className="bento-heading">
+              Projects
+            </h2>
 
-              <div
-                className="filter-tabs"
-                role="tablist"
-                aria-label="Filter projects by platform"
-              >
-                {FILTER_OPTIONS.map((category) => {
-                  const isActive = activeFilter === category;
-                  return (
-                    <button
-                      key={category}
-                      type="button"
-                      role="tab"
-                      aria-selected={isActive}
-                      className={`filter-tab ${isActive ? 'is-active' : ''}`}
-                      onClick={() => {
-                        triggerHaptic('light');
-                        setActiveFilter(category);
-                      }}
-                    >
-                      {category}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div
-              className={`bento-grid filter-mode-${activeFilter.toLowerCase()}`}
-              key={activeFilter}
-            >
-              {filteredProjects.map((project) => (
+            <div className="bento-grid">
+              {PROJECTS.map((project) => (
                 <article
                   key={project.id}
                   className={getCardLayoutClass(project)}
